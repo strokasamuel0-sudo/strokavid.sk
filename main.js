@@ -59,7 +59,7 @@ function playInline(el,id){
   if(el.classList.contains('playing')) return;
   stopInline();
   const t=el.querySelector('.thumb'); el._thumb=t.innerHTML; el.classList.add('playing');
-  t.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="s_stroka.vid video"></iframe>`;
+  t.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="s_stroka.vid video"></iframe>`;
 }
 
 /* ---------- vykreslenie videí (len na stránkach, kde sú) ---------- */

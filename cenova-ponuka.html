@@ -22,9 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/samuel-stroka.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="/samuel-stroka.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ContactPage", "@id": "https://strokavid.sk/cenova-ponuka#page", "url": "https://strokavid.sk/cenova-ponuka", "name": "Cenová ponuka", "isPartOf": {"@id": "https://strokavid.sk/#web"}, "about": {"@id": "https://strokavid.sk/#samuel"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Svadobný kameraman Orava", "item": "https://strokavid.sk/"}, {"@type": "ListItem", "position": 2, "name": "Cenová ponuka", "item": "https://strokavid.sk/cenova-ponuka"}]}]}</script>
 </head>
@@ -91,11 +89,9 @@
           <div class="f-sec">Nevesta</div>
           <div class="f"><label>Meno a priezvisko nevesty *</label><input name="Nevesta – meno" required></div>
           <div class="f"><label>Telefón nevesty</label><input name="Nevesta – telefón" type="tel"></div>
-          <div class="f full"><label>Kde býva nevesta</label><input name="Nevesta – bydlisko" placeholder="Obec / mesto"></div>
           <div class="f-sec">Ženích</div>
           <div class="f"><label>Meno a priezvisko ženícha *</label><input name="Ženích – meno" required></div>
           <div class="f"><label>Telefón ženícha</label><input name="Ženích – telefón" type="tel"></div>
-          <div class="f full"><label>Kde býva ženích</label><input name="Ženích – bydlisko" placeholder="Obec / mesto"></div>
           <div class="f-sec">Svadba</div>
           <div class="f"><label>Dátum svadby *</label><input name="Dátum svadby" type="date" required></div>
           <div class="f"><label>E-mail *</label><input name="email" type="email" required placeholder="kam vám pošlem ponuku"></div>
@@ -123,6 +119,7 @@
             </select></div>
           <div class="f full"><label>Správa</label><textarea name="Správa" placeholder="Čo sa vám páči, o čo by ste mali záujem, čokoľvek, čo by som mal vedieť…"></textarea></div>
           <div class="f full"><button class="btn" type="submit" style="width:max-content">Poslať a získať cenovú ponuku <span class="ar">→</span></button></div>
+          <div class="f full"><p class="gdpr" style="font-size:.8rem;color:var(--soft);margin:0">Odoslaním formulára mi poskytnete údaje, ktoré použijem len na prípravu cenovej ponuky a komunikáciu s vami. Viac v <a href="/ochrana-osobnych-udajov" class="handle">ochrane osobných údajov</a>.</p></div>
           <div class="form-msg"></div>
         </form>
 
@@ -144,6 +141,7 @@
           <div class="f"><label>Miesto</label><input name="Miesto" placeholder="Obec, podnik…"></div>
           <div class="f full"><label>Správa *</label><textarea name="Správa" required placeholder="Opíšte projekt – čo, kedy, kde, pre koho…"></textarea></div>
           <div class="f full"><button class="btn" type="submit" style="width:max-content">Poslať a získať cenovú ponuku <span class="ar">→</span></button></div>
+          <div class="f full"><p class="gdpr" style="font-size:.8rem;color:var(--soft);margin:0">Odoslaním formulára mi poskytnete údaje, ktoré použijem len na prípravu cenovej ponuky a komunikáciu s vami. Viac v <a href="/ochrana-osobnych-udajov" class="handle">ochrane osobných údajov</a>.</p></div>
           <div class="form-msg"></div>
         </form>
       </div>
@@ -174,6 +172,7 @@
       <a href="/sluzby">Služby</a>
       <a href="/o-mne">O mne</a>
       <a href="/cenova-ponuka">Cenová ponuka</a>
+      <a href="/ochrana-osobnych-udajov">Ochrana osobných údajov</a>
     </nav>
     <div class="foot">
       <div>© <span id="yr">2026</span> s_stroka.vid · Samuel Stroka · 0949 098 880</div>
