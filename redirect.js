@@ -1,0 +1,1 @@
+(function(){var m={"tvorba": "/klipy-a-reklamy", "auto": "/svadobne-auto", "vyzdoba": "/svadobna-vyzdoba", "sluzby": "/sluzby", "o-mne": "/o-mne", "kontakt": "/cenova-ponuka"},h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();

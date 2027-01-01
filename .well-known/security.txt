@@ -1,0 +1,4 @@
+Contact: mailto:samuel@stroka.sk
+Expires: 2028-01-01T00:00:00.000Z
+Preferred-Languages: sk, en
+Canonical: https://strokavid.sk/.well-known/security.txt

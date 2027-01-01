@@ -1,3 +1,5 @@
+/* ochrana proti vloženiu stránky do cudzieho rámu (clickjacking) */
+if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display='none'}}
 /* =========================================================
    s_stroka.vid – spoločný skript pre všetky stránky
    VIDEÁ – stačí meniť linky.
@@ -42,9 +44,10 @@ function card(v,kind){
   const id=ytId(v.url), el=document.createElement('div');
   el.className='vid reveal'+(kind?' '+kind:'');
   const src = v.vert ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-  el.innerHTML=`<div class="thumb"><img loading="lazy" src="${src}" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'" alt=""><div class="play"></div></div>
+  el.innerHTML=`<div class="thumb"><img loading="lazy" src="${src}" alt=""><div class="play"></div></div>
     <div class="row"><h3></h3><small>${esc(v.tag||'')}</small></div>
     <a class="yt" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Video sa nespustilo? Otvoriť na YouTube ↗</a>`;
+  const im=el.querySelector('img');im.addEventListener('error',()=>{if(!im.dataset.f){im.dataset.f=1;im.src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}});
   loadTitle(v,el.querySelector('h3'));
   el.querySelector('img').alt=(/Svad/.test(v.tag)?'Svadobné video':'Video')+' – kameraman Orava s_stroka.vid';
   el.querySelector('.thumb').onclick=()=>playInline(el,id);
@@ -101,7 +104,9 @@ document.querySelectorAll('form.order').forEach(form=>{
   const msg=form.querySelector('.form-msg');
   form.addEventListener('submit',async e=>{
     e.preventDefault(); msg.className='form-msg'; msg.textContent='Odosielam…';
-    const fd=new FormData(form); fd.append('_template','table'); fd.append('_captcha','false');
+    const fd=new FormData(form);
+    if(fd.get('_honey')){form.reset();msg.className='form-msg ok';msg.textContent='Ďakujem!';return}   // robot vyplnil skryté pole
+    fd.append('_template','table'); fd.append('_captcha','false');
     try{
       const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',body:fd,headers:{Accept:'application/json'}});
       const d=await r.json().catch(()=>({}));
